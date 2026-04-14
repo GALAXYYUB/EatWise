@@ -1,0 +1,7 @@
+{
+  "name": "EatWise",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
