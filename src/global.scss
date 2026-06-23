@@ -33,5 +33,289 @@
  */
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+@import "@ionic/angular/css/palettes/dark.class.css";
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+
+/* Premium UI Design System */
+:root {
+  --premium-emerald: #059669;
+  --premium-emerald-light: #ecfdf5;
+  --premium-coral: #fb7185;
+  --premium-coral-light: #fff1f2;
+  --premium-slate: #1e293b;
+  --premium-slate-light: #64748b;
+  
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-blur: blur(12px);
+  
+  --grad-emerald: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --grad-coral: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+  --grad-slate: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
+
+.premium-shadow {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+.page-container {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.empty-state {
+  max-width: 320px;
+  margin: 40px auto;
+  text-align: center;
+  
+  .icon-wrapper {
+    width: 100px;
+    height: 100px;
+    border-radius: 35px;
+    background: rgba(16, 185, 129, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+    color: #10b981;
+    font-size: 56px;
+    
+    &.analytics { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+    &.progress { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+    &.profil { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 12px;
+    color: var(--premium-slate);
+  }
+
+  p {
+    font-size: 16px;
+    color: var(--premium-slate-light);
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+}
+
+.premium-btn {
+  --background: var(--premium-emerald);
+  --border-radius: 16px;
+  --box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+  font-weight: 700;
+  height: 56px;
+  margin-top: 16px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+
+/* =====================================================
+   DARK MODE GLOBAL OVERRIDES
+   Berlaku di seluruh aplikasi saat class .dark aktif
+   ===================================================== */
+.dark {
+  // Ionic global background
+  ion-content {
+    --background: #0f172a;
+    --color: #f1f5f9;
+  }
+
+  ion-tab-bar {
+    --background: #1e293b;
+    --border-color: rgba(255,255,255,0.06);
+    color: #64748b;
+  }
+
+  ion-toolbar {
+    --background: #1e293b;
+    --color: #f1f5f9;
+    --border-color: rgba(255,255,255,0.06);
+  }
+
+  ion-header {
+    --background: #1e293b;
+  }
+
+  ion-card {
+    --background: #1e293b;
+    color: #f1f5f9;
+  }
+
+  ion-list {
+    --background: #1e293b;
+  }
+
+  ion-item {
+    --background: #1e293b;
+    --color: #f1f5f9;
+    --border-color: rgba(255,255,255,0.06);
+  }
+
+  // Glass card dark override
+  .glass-card {
+    background: rgba(30, 41, 59, 0.9) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+  }
+
+  // Text overrides
+  h1, h2, h3, h4, h5 {
+    color: #f1f5f9;
+  }
+  p, span {
+    color: #94a3b8;
+  }
+
+  // Premium content bg
+  .premium-content {
+    --background: #0f172a;
+  }
+
+  // Home Page Specific Overrides
+  .dashboard-header {
+    .user-info h1 { color: #f1f5f9 !important; }
+    .user-info p { color: #94a3b8 !important; }
+    .profile-badge { background: #1e293b !important; color: #f1f5f9 !important; }
+  }
+  .main-stats {
+    .calories-value { color: #f1f5f9 !important; }
+    .calories-label { color: #94a3b8 !important; }
+    .target-divider { background: rgba(255, 255, 255, 0.1) !important; }
+    .ring-bg { stroke: rgba(255, 255, 255, 0.05) !important; }
+  }
+  .macro-card {
+    .macro-label { color: #94a3b8 !important; }
+    .macro-value { color: #f1f5f9 !important; }
+    .macro-progress-bar { background: rgba(255, 255, 255, 0.05) !important; }
+  }
+  .tip-card {
+    background: linear-gradient(135deg, #1e293b, #0f172a) !important;
+    .tip-content h4 { color: #f1f5f9 !important; }
+    .tip-icon { background: rgba(16, 185, 129, 0.1) !important; }
+  }
+  .section-header h3 { color: #f1f5f9 !important; }
+  .log-actions .action-item span { color: #f1f5f9 !important; }
+  .water-header .water-info h3 { color: #f1f5f9 !important; }
+  .water-header .water-info p { color: #94a3b8 !important; }
+
+  // Catatan Page Specific Overrides
+  .page-header h1 { color: #f1f5f9 !important; }
+  .premium-input, .premium-select, ion-datetime-button {
+    --background: #1e293b !important;
+    --color: #f1f5f9 !important;
+    color: #f1f5f9 !important;
+  }
+  .meal-header .meal-title span { color: #f1f5f9 !important; }
+  .log-item .food-name { color: #f1f5f9 !important; }
+
+  // Analisis Page Specific Overrides
+  .score-info h3 { color: #f1f5f9 !important; }
+  .score-content .score-value { color: #f1f5f9 !important; }
+  .macro-stat .stat-body .value { color: #f1f5f9 !important; }
+  .habit-item .habit-details .habit-label { color: #f1f5f9 !important; }
+  .insight-content h4 { color: #f1f5f9 !important; }
+
+  // Analisis Page Components Dark Overrides
+  .score-dashboard, .insight-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9)) !important;
+  }
+  .bar-track { background: rgba(255, 255, 255, 0.05) !important; }
+  .insight-icon { background: rgba(59, 130, 246, 0.1) !important; }
+  .ring-bg { stroke: rgba(255, 255, 255, 0.05) !important; }
+
+  // Profil Page Specific Overrides
+  .profile-header h2 { color: #f1f5f9 !important; }
+  .profile-header p { color: #94a3b8 !important; }
+  .avatar-circle { 
+    background: linear-gradient(135deg, #1e293b, #0f172a) !important;
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.2) !important;
+  }
+  .info-item { 
+    background: rgba(30, 41, 59, 0.5) !important; 
+    .info-label { color: #94a3b8 !important; }
+    .info-val { color: #f1f5f9 !important; }
+  }
+  .goal-card {
+    background: linear-gradient(135deg, #1e293b, #0f172a) !important;
+    .goal-text h4 { color: #10b981 !important; }
+    .goal-text p { color: #f1f5f9 !important; }
+    .goal-icon { background: rgba(16, 185, 129, 0.1) !important; }
+  }
+  .settings-fab {
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
+  }
+  
+  // Weight Tracking Dark Overrides
+  .weight-tracker-card {
+    background: linear-gradient(135deg, #1e293b, #0f172a) !important;
+    .weight-stat .val { color: #f1f5f9 !important; }
+    .stat-row .val { color: #f1f5f9 !important; }
+    .weight-divider { background: rgba(255, 255, 255, 0.05) !important; }
+    .change-badge { background: #0f172a !important; color: #94a3b8 !important; }
+  }
+
+  // Home Page Extra Features Dark Overrides
+  .reminder-banner {
+    background: rgba(16, 185, 129, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+    .reminder-icon-box { background: #1e293b !important; color: #10b981 !important; }
+    .reminder-text p { color: #f1f5f9 !important; }
+  }
+  .meal-plan-card .plan-name { color: #f1f5f9 !important; }
+  .recipe-card .recipe-info h4 { color: #f1f5f9 !important; }
+
+  // Calendar Modal Dark Overrides
+  .calendar-modal-content {
+    --background: #0f172a !important;
+    .modal-header h3 { color: #f1f5f9 !important; }
+    .premium-datetime {
+      --background: #1e293b !important;
+      color: #f1f5f9 !important;
+    }
+  }
+
+  // Pengaturan Page Specific Overrides
+  .settings-content { --background: #0f172a !important; }
+  .settings-card { background: #1e293b !important; border-color: rgba(255,255,255,0.06) !important; }
+  .danger-card { background: #2a1515 !important; border-color: rgba(239,68,68,0.2) !important; }
+  .item-title { color: #f1f5f9 !important; }
+  .toolbar-title { color: #f1f5f9 !important; }
+  .back-btn { --color: #f1f5f9 !important; }
+  .item-divider { background: #0f172a !important; }
+
+  // Tab Bar Overrides (Global)
+  --tab-bg: rgba(30, 41, 59, 0.95) !important;
+  --tab-border: rgba(255, 255, 255, 0.1) !important;
+  --tab-inactive-color: #64748b !important;
+  
+  .premium-tab-bar {
+    --background: rgba(30, 41, 59, 0.95) !important;
+    box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.4) !important;
+  }
+}

@@ -1,0 +1,176 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="settings-toolbar">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" class="back-btn">
+        <ion-icon name="arrow-back-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="toolbar-title">Pengaturan</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="settings-content">
+  <div class="bg-blob"></div>
+
+  <div class="settings-container">
+
+    <!-- Section: Tampilan -->
+    <div class="section-label animate-in stagger-1">
+      <ion-icon name="color-palette-outline"></ion-icon>
+      Tampilan
+    </div>
+    <div class="settings-card animate-in stagger-1">
+      <div class="settings-item">
+        <div class="item-left">
+          <div class="item-icon-wrap dark-icon">
+            <ion-icon name="moon-outline"></ion-icon>
+          </div>
+          <div class="item-text">
+            <span class="item-title">Mode Gelap</span>
+            <span class="item-desc">Ganti tampilan ke tema gelap</span>
+          </div>
+        </div>
+        <ion-toggle
+          id="toggle-dark-mode"
+          [checked]="darkMode"
+          (ionChange)="toggleDarkMode($event)"
+          class="custom-toggle">
+        </ion-toggle>
+      </div>
+    </div>
+
+    <!-- Section: Bahasa -->
+    <div class="section-label animate-in stagger-2">
+      <ion-icon name="language-outline"></ion-icon>
+      Bahasa
+    </div>
+    <div class="settings-card animate-in stagger-2">
+      <div class="settings-item">
+        <div class="item-left">
+          <div class="item-icon-wrap lang-icon">
+            <ion-icon name="globe-outline"></ion-icon>
+          </div>
+          <div class="item-text">
+            <span class="item-title">Pilih Bahasa</span>
+            <span class="item-desc">Indonesia / English</span>
+          </div>
+        </div>
+        <ion-select
+          id="select-language"
+          [(ngModel)]="selectedLang"
+          (ionChange)="onLangChange($event)"
+          interface="popover"
+          class="lang-select">
+          <ion-select-option value="id">🇮🇩 Indonesia</ion-select-option>
+          <ion-select-option value="en">🇺🇸 English</ion-select-option>
+        </ion-select>
+      </div>
+    </div>
+
+    <!-- Section: Profil Fisik -->
+    <div class="section-label animate-in stagger-3">
+      <ion-icon name="person-outline"></ion-icon>
+      Profil Fisik & Target
+    </div>
+    <div class="settings-card animate-in stagger-3">
+      <div class="settings-item tappable" id="btn-edit-profile" (click)="openProfileModal()">
+        <div class="item-left">
+          <div class="item-icon-wrap" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+            <ion-icon name="body-outline"></ion-icon>
+          </div>
+          <div class="item-text">
+            <span class="item-title">Atur Profil Fisik</span>
+            <span class="item-desc">BB, Tinggi, & Tujuan Diet</span>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Modal Profil -->
+    <ion-modal [isOpen]="isProfileModalOpen" (didDismiss)="isProfileModalOpen = false" [initialBreakpoint]="0.85" [breakpoints]="[0, 0.85, 1]">
+      <ng-template>
+        <ion-header class="ion-no-border">
+          <ion-toolbar>
+            <ion-title>Profil Fisik Anda</ion-title>
+            <ion-buttons slot="end">
+              <ion-button (click)="isProfileModalOpen = false">Tutup</ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content class="ion-padding settings-content" style="--background: #f8fafc;">
+          <div class="form-group" style="margin-top: 15px;">
+            <ion-item lines="none" class="custom-input-item">
+              <ion-label position="stacked">Nama Lengkap</ion-label>
+              <ion-input type="text" [(ngModel)]="userProfile.namaLengkap"></ion-input>
+            </ion-item>
+          </div>
+          <div class="form-row" style="display: flex; gap: 10px; margin-top: 10px;">
+            <ion-item lines="none" class="custom-input-item flex-1">
+              <ion-label position="stacked">Umur (thn)</ion-label>
+              <ion-input type="number" [(ngModel)]="userProfile.umur"></ion-input>
+            </ion-item>
+            <ion-item lines="none" class="custom-input-item flex-1">
+              <ion-label position="stacked">Gender</ion-label>
+              <ion-select [(ngModel)]="userProfile.jenisKelamin">
+                <ion-select-option value="Pria">Pria</ion-select-option>
+                <ion-select-option value="Wanita">Wanita</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </div>
+          <div class="form-row" style="display: flex; gap: 10px; margin-top: 10px;">
+            <ion-item lines="none" class="custom-input-item flex-1">
+              <ion-label position="stacked">Berat (kg)</ion-label>
+              <ion-input type="number" [(ngModel)]="userProfile.beratBadan"></ion-input>
+            </ion-item>
+            <ion-item lines="none" class="custom-input-item flex-1">
+              <ion-label position="stacked">Tinggi (cm)</ion-label>
+              <ion-input type="number" [(ngModel)]="userProfile.tinggiBadan"></ion-input>
+            </ion-item>
+          </div>
+          <div class="form-group" style="margin-top: 10px;">
+            <ion-item lines="none" class="custom-input-item">
+              <ion-label position="stacked">Tujuan Diet</ion-label>
+              <ion-select [(ngModel)]="userProfile.tujuan">
+                <ion-select-option value="lose">Turunkan Berat Badan</ion-select-option>
+                <ion-select-option value="maintain">Pertahankan Berat</ion-select-option>
+                <ion-select-option value="gain">Naikkan Berat Badan</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </div>
+          <ion-button expand="block" style="margin-top: 20px; --background: var(--ion-color-success);" (click)="saveProfile()">
+            Simpan Profil
+          </ion-button>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
+
+
+    <!-- Section: Reset Data -->
+    <div class="section-label animate-in stagger-4">
+      <ion-icon name="warning-outline"></ion-icon>
+      Zona Bahaya
+    </div>
+    <div class="settings-card danger-card animate-in stagger-4">
+      <div class="settings-item tappable" id="btn-reset-data" (click)="onResetData()">
+        <div class="item-left">
+          <div class="item-icon-wrap reset-icon">
+            <ion-icon name="trash-outline"></ion-icon>
+          </div>
+          <div class="item-text">
+            <span class="item-title danger-text">Hapus Semua Catatan Makan</span>
+            <span class="item-desc">Menghapus seluruh riwayat catatan makan secara permanen</span>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="app-version animate-in stagger-5">
+      <ion-icon name="nutrition-outline"></ion-icon>
+      <span>EatWise v1.0.0</span>
+    </div>
+
+  </div>
+</ion-content>

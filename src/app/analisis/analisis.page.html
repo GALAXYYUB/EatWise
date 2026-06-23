@@ -1,0 +1,128 @@
+<ion-content [fullscreen]="true" class="premium-content">
+  <div class="bg-shape"></div>
+  
+  <div class="page-container animate-fade-in stagger-1">
+    <header class="page-header">
+      <h1>Analisis Gizi 📊</h1>
+      <p>Laporan konsumsi Anda minggu ini.</p>
+    </header>
+
+    <!-- Nutrition Score Ring -->
+    <div class="glass-card score-dashboard animate-fade-in stagger-2">
+      <div class="score-circle-container">
+        <svg viewBox="0 0 100 100" class="score-ring">
+          <circle cx="50" cy="50" r="45" class="ring-bg" />
+          <circle cx="50" cy="50" r="45" class="ring-progress" 
+                  [style.stroke-dashoffset]="283 - (283 * nutritionScore / 100)" />
+        </svg>
+        <div class="score-content">
+          <span class="score-value">{{nutritionScore}}</span>
+          <span class="score-label">Skor Gizi</span>
+        </div>
+      </div>
+      <div class="score-info">
+        <h3>Luar Biasa! 🌟</h3>
+        <p>Pola makan Anda 15% lebih sehat dibanding minggu lalu.</p>
+      </div>
+    </div>
+
+    <!-- Weekly Calorie Chart -->
+    <div class="section-header animate-fade-in stagger-3">
+      <h3>Kalori Mingguan</h3>
+      <ion-icon name="options-outline"></ion-icon>
+    </div>
+    
+    <div class="glass-card chart-container animate-fade-in stagger-3">
+      <div class="bars-wrapper">
+        <div class="bar-item" *ngFor="let item of weeklyCalories">
+          <div class="bar-track">
+            <div class="bar-fill" [style.height.%]="item.progress"></div>
+          </div>
+          <span class="day-label">{{item.day}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Average Macros -->
+    <div class="section-header animate-fade-in stagger-4">
+      <h3>Rata-rata Nutrisi</h3>
+    </div>
+    
+    <div class="macros-grid animate-fade-in stagger-4">
+      <div class="glass-card macro-stat" *ngFor="let macro of macrosAverage">
+        <div class="stat-header">
+          <span class="dot" [style.background]="macro.color"></span>
+          <span class="label">{{macro.label}}</span>
+        </div>
+        <div class="stat-body">
+          <span class="value">{{macro.value}}%</span>
+          <p class="desc">Aman</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Habits Section -->
+    <div class="section-header animate-fade-in stagger-4">
+      <h3>Kebiasaan Makan</h3>
+    </div>
+    
+    <div class="habits-list animate-fade-in stagger-4">
+      <div class="glass-card habit-item" *ngFor="let habit of habits">
+        <div class="habit-icon" [style.color]="habit.color" [style.background]="habit.bg">
+          <ion-icon [name]="habit.icon"></ion-icon>
+        </div>
+        <div class="habit-details">
+          <span class="habit-label">{{habit.label}}</span>
+          <span class="habit-status">{{habit.status}}</span>
+        </div>
+        <div class="habit-value" [style.color]="habit.color">
+          {{habit.value}}
+        </div>
+      </div>
+    </div>
+
+    <!-- Weight Tracking Section -->
+    <div class="section-header animate-fade-in stagger-4">
+      <h3>Pelacakan Berat Badan</h3>
+      <ion-button fill="clear" color="primary" class="log-weight-btn" (click)="addWeightEntry()">
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+        Log Berat
+      </ion-button>
+    </div>
+
+    <div class="glass-card weight-tracker-card animate-fade-in stagger-4">
+      <div class="weight-summary">
+        <div class="weight-stat main">
+          <span class="val">{{currentWeight || '--'}}</span>
+          <span class="unit">kg</span>
+          <p class="label">Berat Sekarang</p>
+        </div>
+        <div class="weight-divider"></div>
+        <div class="weight-stat secondary">
+          <div class="stat-row">
+            <span class="val">{{startWeight || '--'}} kg</span>
+            <p class="label">Awal</p>
+          </div>
+          <div class="stat-row">
+            <div class="change-badge" [class.loss]="changeType === 'loss'" [class.gain]="changeType === 'gain'">
+              <ion-icon [name]="changeType === 'loss' ? 'arrow-down' : 'arrow-up'" *ngIf="changeType !== 'none'"></ion-icon>
+              {{weightChange}} kg
+            </div>
+            <p class="label">Progres</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Healthy Insight -->
+    <div class="glass-card insight-card animate-fade-in stagger-4">
+      <div class="insight-icon">
+        <ion-icon name="sparkles-outline"></ion-icon>
+      </div>
+      <div class="insight-content">
+        <h4>Wawasan Gizi</h4>
+        <p>Anda mengonsumsi lebih banyak Protein di hari Jumat. Pertahankan konsistensi ini untuk metabolisme yang lebih baik!</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

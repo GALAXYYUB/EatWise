@@ -1,20 +1,211 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="premium-content">
+  <div class="bg-shape"></div>
+  
+  <div class="page-container">
+    <!-- Smart Reminder Banner -->
+    <div class="reminder-banner animate-fade-in stagger-1" *ngIf="showReminder" (click)="showReminder = false">
+      <div class="reminder-icon-box">
+        <ion-icon [name]="reminderIcon"></ion-icon>
+      </div>
+      <div class="reminder-text">
+        <p>{{reminderText}}</p>
+      </div>
+      <ion-icon name="close-outline" class="close-reminder"></ion-icon>
+    </div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <!-- Header Section -->
+    <header class="dashboard-header animate-fade-in stagger-1">
+      <div class="user-info">
+        <h1>Halo, {{userName}}! 👋</h1>
+        <p>Ayo jaga pola makanmu hari ini.</p>
+      </div>
+      <div class="profile-badge">
+        <ion-icon name="notifications-outline"></ion-icon>
+      </div>
+    </header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <!-- Main Calorie Card -->
+    <div class="glass-card main-stats animate-fade-in stagger-2">
+      <div class="calorie-ring-container">
+        <svg viewBox="0 0 100 100" class="calorie-ring">
+          <circle cx="50" cy="50" r="45" class="ring-bg" />
+          <circle cx="50" cy="50" r="45" class="ring-progress" 
+                  [style.stroke-dashoffset]="283 - (283 * calorieProgress / 100)" />
+        </svg>
+        <div class="ring-content">
+          <span class="calories-value">{{currentCalories}}</span>
+          <span class="calories-label">kcal terkonsumsi</span>
+          <div class="target-divider"></div>
+          <span class="target-value">Target: {{targetCalories}}</span>
+          
+          <div *ngIf="burnedCalories > 0" style="margin-top: 6px; font-size: 11px; font-weight: 700; color: #ef4444; background: rgba(239,68,68,0.1); padding: 4px 10px; border-radius: 12px; display: flex; align-items: center; gap: 4px; white-space: nowrap;">
+            <ion-icon name="flame"></ion-icon> -{{burnedCalories}} kcal
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Macros Section -->
+    <div class="macros-grid animate-fade-in stagger-3">
+      <div class="glass-card macro-card" *ngFor="let macro of macros | keyvalue">
+        <span class="macro-label">{{macro.key | titlecase}}</span>
+        <div class="macro-progress-bar">
+          <div class="progress-fill" [style.width.%]="(macro.value.current / macro.value.target) * 100"
+               [style.background]="macro.value.color"></div>
+        </div>
+        <span class="macro-value">{{macro.value.current}} / {{macro.value.target}}{{macro.value.unit}}</span>
+      </div>
+    </div>
+
+    <!-- Meal Planner Section -->
+    <div class="section-header animate-fade-in stagger-4">
+      <h3>Rencana Makan ({{selectedDateDisplay}})</h3>
+      <div class="calendar-wrapper">
+        <ion-icon name="calendar-outline" id="open-calendar"></ion-icon>
+        <ion-modal trigger="open-calendar" [initialBreakpoint]="0.65" [breakpoints]="[0, 0.65, 0.9]" handleBehavior="cycle">
+          <ng-template>
+            <ion-content class="ion-padding calendar-modal-content">
+              <div class="modal-header">
+                <h3>Pilih Tanggal Rencana</h3>
+                <p>Atur menu makan Anda untuk hari mendatang.</p>
+              </div>
+              <ion-datetime 
+                presentation="date" 
+                [value]="selectedDate"
+                (ionChange)="onDateChange($event)"
+                class="premium-datetime">
+              </ion-datetime>
+              <div class="modal-footer">
+                <ion-button expand="block" color="success" (click)="closeCalendarModal()" class="premium-btn">
+                  Selesai
+                </ion-button>
+              </div>
+            </ion-content>
+          </ng-template>
+        </ion-modal>
+      </div>
+    </div>
+    
+    <div class="meal-planner-scroll animate-fade-in stagger-4">
+      <div class="meal-plan-card glass-card" *ngFor="let plan of mealPlans" (click)="editMealPlan(plan)" style="cursor: pointer;">
+        <div class="plan-header" [style.color]="plan.color">
+          <ion-icon [name]="plan.icon"></ion-icon>
+          <span>{{plan.title}}</span>
+        </div>
+        <h4 class="plan-name">{{plan.name}}</h4>
+        <div class="plan-meta">
+          <ion-badge color="light">{{plan.cals}} kcal</ion-badge>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Log Section -->
+    <div class="section-header animate-fade-in stagger-4">
+      <h3>Catat Makanan</h3>
+      <ion-button fill="clear" color="success" (click)="goToCatatan()">Lihat Semua</ion-button>
+    </div>
+    
+    <div class="log-actions animate-fade-in stagger-4">
+      <div class="action-item glass-card" (click)="goToCatatan('Pagi')" style="cursor: pointer;">
+        <div class="icon-box morning"><ion-icon name="cafe-outline"></ion-icon></div>
+        <span>Sarapan</span>
+      </div>
+      <div class="action-item glass-card" (click)="goToCatatan('Siang')" style="cursor: pointer;">
+        <div class="icon-box lunch"><ion-icon name="restaurant-outline"></ion-icon></div>
+        <span>Siang</span>
+      </div>
+      <div class="action-item glass-card" (click)="goToCatatan('Malam')" style="cursor: pointer;">
+        <div class="icon-box dinner"><ion-icon name="moon-outline"></ion-icon></div>
+        <span>Malam</span>
+      </div>
+      <div class="action-item glass-card" (click)="goToCatatan('Cemilan')" style="cursor: pointer;">
+        <div class="icon-box snack"><ion-icon name="fast-food-outline"></ion-icon></div>
+        <span>Camilan</span>
+      </div>
+    </div>
+
+    <!-- Hydration Tracker -->
+    <div class="glass-card water-tracker animate-fade-in stagger-4">
+      <div class="water-header">
+        <div class="water-info">
+          <h3>Asupan Air</h3>
+          <p>{{waterIntake}} / {{waterTarget}} Gelas</p>
+        </div>
+        <div class="water-actions">
+          <ion-button (click)="removeWater()" fill="solid" class="water-btn remove-btn" [disabled]="waterIntake === 0">
+            <ion-icon slot="icon-only" name="remove"></ion-icon>
+          </ion-button>
+          <ion-button (click)="addWater()" fill="solid" class="water-btn add-btn" [disabled]="waterIntake >= waterTarget">
+            <ion-icon slot="icon-only" name="add"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+      <div class="water-dots">
+        <div class="dot" *ngFor="let glass of waterArray" [class.filled]="glass"></div>
+      </div>
+    </div>
+
+    <!-- Healthy Recipes Section -->
+    <div class="section-header animate-fade-in stagger-4">
+      <h3>Resep Sehat Populer</h3>
+      <ion-button fill="clear" color="success" (click)="openRecipesModal()">Semua</ion-button>
+    </div>
+
+    <div class="recipes-grid animate-fade-in stagger-4">
+      <div class="recipe-card glass-card" *ngFor="let recipe of displayedRecipes">
+        <div class="recipe-image" [style.background-image]="'url(' + recipe.img + ')'">
+          <div class="recipe-tag">{{recipe.tag}}</div>
+        </div>
+        <div class="recipe-info">
+          <h4>{{recipe.name}}</h4>
+          <div class="recipe-meta">
+            <span><ion-icon name="flame-outline"></ion-icon> {{recipe.cals}} kcal</span>
+            <span><ion-icon name="time-outline"></ion-icon> {{recipe.time}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Healthy Tip -->
+    <div class="glass-card tip-card animate-fade-in stagger-4">
+      <div class="tip-icon">
+        <ion-icon name="bulb-outline"></ion-icon>
+      </div>
+      <div class="tip-content">
+        <h4>Tips Hari Ini</h4>
+        <p>Minum segelas air sebelum makan dapat membantu pencernaan dan mengontrol nafsu makan.</p>
+      </div>
+    </div>
   </div>
+
+  <!-- Modal Semua Resep -->
+  <ion-modal [isOpen]="isRecipesModalOpen" (didDismiss)="isRecipesModalOpen = false">
+    <ng-template>
+      <ion-header class="ion-no-border">
+        <ion-toolbar color="light">
+          <ion-title>Semua Resep Sehat</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeRecipesModal()" color="success" style="font-weight: 700;">Tutup</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="premium-content ion-padding">
+        <div class="bg-shape"></div>
+        <div class="recipes-grid">
+          <div class="recipe-card glass-card" *ngFor="let recipe of allRecipes">
+            <div class="recipe-image" [style.background-image]="'url(' + recipe.img + ')'">
+              <div class="recipe-tag">{{recipe.tag}}</div>
+            </div>
+            <div class="recipe-info">
+              <h4>{{recipe.name}}</h4>
+              <div class="recipe-meta">
+                <span><ion-icon name="flame-outline"></ion-icon> {{recipe.cals}} kcal</span>
+                <span><ion-icon name="time-outline"></ion-icon> {{recipe.time}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

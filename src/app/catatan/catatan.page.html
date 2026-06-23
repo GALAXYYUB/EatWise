@@ -1,0 +1,273 @@
+<ion-content [fullscreen]="true" class="premium-content">
+  <div class="bg-shape"></div>
+  
+  <div class="page-container animate-fade-in stagger-1">
+    <header class="page-header" style="padding-bottom: 0;">
+      <h1>Jurnal Harian 📝</h1>
+      <p>Lacak konsumsi dan aktivitas fisik Anda.</p>
+    </header>
+
+    <div style="padding: 0 20px 10px 20px;">
+      <ion-segment [(ngModel)]="catatanType" mode="ios" class="premium-segment" (ionChange)="onTabChange()">
+        <ion-segment-button value="makanan">
+          <ion-label>🍔 Makanan</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="olahraga">
+          <ion-label>🏃 Olahraga</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <!-- FORM MAKANAN -->
+    <div class="glass-card form-container animate-fade-in stagger-2" *ngIf="catatanType === 'makanan'">
+      <!-- Tanggal & Waktu Makan -->
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label>TANGGAL</label>
+          <ion-datetime-button datetime="datetime"></ion-datetime-button>
+          <ion-modal [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime id="datetime" presentation="date" [(ngModel)]="foodData.tanggal"></ion-datetime>
+            </ng-template>
+          </ion-modal>
+        </div>
+        
+        <div class="form-group flex-1">
+          <label>WAKTU MAKAN</label>
+          <ion-select label-placement="floating" fill="outline" [(ngModel)]="foodData.waktuMakan" class="premium-select">
+            <ion-select-option *ngFor="let option of waktuOptions" [value]="option">{{option}}</ion-select-option>
+          </ion-select>
+        </div>
+      </div>
+
+      <!-- Nama Makanan -->
+      <div class="form-group">
+        <label>NAMA MAKANAN</label>
+        <ion-item lines="none" class="premium-input">
+          <ion-icon name="restaurant-outline" slot="start"></ion-icon>
+          <ion-input placeholder="Misal: Nasi Goreng Ayam" [(ngModel)]="foodData.namaMakanan"></ion-input>
+        </ion-item>
+      </div>
+
+      <!-- Porsi / Jumlah -->
+      <div class="form-group">
+        <label>PORSI / JUMLAH</label>
+        <ion-item lines="none" class="premium-input">
+          <ion-icon name="scale-outline" slot="start"></ion-icon>
+          <ion-input placeholder="Misal: 1 piring / 200g" [(ngModel)]="foodData.porsi"></ion-input>
+        </ion-item>
+      </div>
+
+      <!-- Kategori Makanan -->
+      <div class="form-group">
+        <label>KATEGORI UTAMA</label>
+        <ion-select label-placement="floating" fill="outline" [(ngModel)]="foodData.kategori" class="premium-select">
+          <ion-select-option *ngFor="let option of kategoriOptions" [value]="option">{{option}}</ion-select-option>
+        </ion-select>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="action-buttons-group">
+        <ion-button expand="block" (click)="submitForm()" class="premium-btn">
+          {{ editingId ? 'Perbarui Catatan' : 'Simpan Catatan' }}
+        </ion-button>
+        <ion-button *ngIf="editingId" expand="block" fill="clear" color="medium" (click)="cancelEdit()">
+          Batal Edit
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- FORM OLAHRAGA -->
+    <div class="glass-card form-container animate-fade-in stagger-2" *ngIf="catatanType === 'olahraga'">
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label>TANGGAL</label>
+          <ion-datetime-button datetime="datetime-olahraga"></ion-datetime-button>
+          <ion-modal [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime id="datetime-olahraga" presentation="date" [(ngModel)]="exerciseData.tanggal"></ion-datetime>
+            </ng-template>
+          </ion-modal>
+        </div>
+        
+        <div class="form-group flex-1">
+          <label>DURASI (Menit)</label>
+          <ion-item lines="none" class="premium-input">
+            <ion-icon name="time-outline" slot="start"></ion-icon>
+            <ion-input type="number" placeholder="Contoh: 30" [(ngModel)]="exerciseData.durasi"></ion-input>
+          </ion-item>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>JENIS OLAHRAGA</label>
+        <ion-item lines="none" class="premium-input">
+          <ion-icon name="fitness-outline" slot="start"></ion-icon>
+          <ion-input placeholder="Misal: Lari Pagi, Gym, Renang" [(ngModel)]="exerciseData.namaOlahraga"></ion-input>
+        </ion-item>
+      </div>
+
+      <div class="form-group">
+        <label>ESTIMASI KALORI TERBAKAR</label>
+        <ion-item lines="none" class="premium-input">
+          <ion-icon name="flame-outline" slot="start" color="danger"></ion-icon>
+          <ion-input type="number" placeholder="Misal: 300" [(ngModel)]="exerciseData.kalori"></ion-input>
+        </ion-item>
+      </div>
+
+      <div class="action-buttons-group">
+        <ion-button expand="block" color="danger" (click)="submitExerciseForm()" class="premium-btn">
+          {{ editingExerciseId ? 'Perbarui Olahraga' : 'Simpan Olahraga' }}
+        </ion-button>
+        <ion-button *ngIf="editingExerciseId" expand="block" fill="clear" color="medium" (click)="cancelExerciseEdit()">
+          Batal Edit
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Info Tip -->
+    <div class="tip-box animate-fade-in stagger-3" *ngIf="catatanType === 'makanan'">
+      <ion-icon name="information-circle-outline"></ion-icon>
+      <p>Mencatat makanan secara rutin membantu Anda mencapai target diet 3x lebih cepat!</p>
+    </div>
+    <div class="tip-box animate-fade-in stagger-3" *ngIf="catatanType === 'olahraga'" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border-left-color: #ef4444;">
+      <ion-icon name="information-circle-outline"></ion-icon>
+      <p>Mencatat olahraga akan menambah jatah kalori harian Anda (Net Calories).</p>
+    </div>
+
+    <!-- Riwayat Section -->
+    <div class="history-section animate-fade-in stagger-4">
+      <div class="section-header">
+        <ion-segment [(ngModel)]="viewMode" mode="ios" class="premium-segment">
+          <ion-segment-button value="today">
+            <ion-label>Hari Ini</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="history">
+            <ion-label>Keseluruhan</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+
+      <!-- Tampilan Hari Ini (MAKANAN) -->
+      <div *ngIf="viewMode === 'today' && catatanType === 'makanan'">
+        <div class="meal-group" *ngFor="let time of waktuOptions">
+          <div class="meal-header">
+            <div class="meal-title">
+              <ion-icon [name]="time === 'Pagi' ? 'sunny-outline' : (time === 'Siang' ? 'partly-sunny-outline' : (time === 'Malam' ? 'moon-outline' : 'cafe-outline'))"></ion-icon>
+              <span>{{time}}</span>
+            </div>
+            <span class="meal-count">{{getLogsByMeal(time).length}} item</span>
+          </div>
+
+          <div class="meal-logs">
+            <div class="glass-card log-item animate-fade-in" *ngFor="let log of getLogsByMeal(time)" 
+                 (click)="editLog(log)" style="cursor: pointer;"
+                 [style.border]="editingId === log.id ? '2px solid var(--ion-color-primary)' : ''">
+              <div class="log-info">
+                <span class="food-name">{{log.namaMakanan}}</span>
+                <span class="food-detail">{{log.porsi}} • {{log.kategori}}</span>
+              </div>
+              <ion-icon name="create-outline" color="primary"></ion-icon>
+            </div>
+            
+            <div class="empty-meal" *ngIf="getLogsByMeal(time).length === 0">
+              <p>Belum ada catatan untuk {{time}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tampilan Hari Ini (OLAHRAGA) -->
+      <div *ngIf="viewMode === 'today' && catatanType === 'olahraga'">
+        <div class="meal-group">
+          <div class="meal-header">
+            <div class="meal-title" style="color: #ef4444;">
+              <ion-icon name="walk-outline"></ion-icon>
+              <span>Aktivitas Hari Ini</span>
+            </div>
+            <span class="meal-count">{{todayExerciseLogs.length}} item</span>
+          </div>
+
+          <div class="meal-logs">
+            <div class="glass-card log-item animate-fade-in" *ngFor="let log of todayExerciseLogs" 
+                 (click)="editExerciseLog(log)" style="cursor: pointer;"
+                 [style.border]="editingExerciseId === log.id ? '2px solid #ef4444' : ''">
+              <div class="log-info">
+                <span class="food-name">{{log.namaOlahraga}}</span>
+                <span class="food-detail">{{log.durasi}} menit • {{log.kalori}} kcal terbakar</span>
+              </div>
+              <ion-icon name="create-outline" color="danger"></ion-icon>
+            </div>
+            
+            <div class="empty-meal" *ngIf="todayExerciseLogs.length === 0">
+              <p>Belum ada catatan olahraga hari ini.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tampilan Riwayat Keseluruhan (MAKANAN) -->
+      <div *ngIf="viewMode === 'history' && catatanType === 'makanan'">
+        <div class="empty-meal" *ngIf="groupedHistory.length === 0" style="margin-top:20px;">
+          <p>Belum ada riwayat catatan makanan.</p>
+        </div>
+
+        <div class="group-date meal-group" *ngFor="let group of groupedHistory">
+          <div class="meal-header">
+            <div class="meal-title">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <span>{{group.date}}</span>
+            </div>
+            <span class="meal-count">{{group.logs.length}} item</span>
+          </div>
+
+          <div class="meal-logs">
+            <div class="glass-card log-item animate-fade-in" *ngFor="let log of group.logs" 
+                 (click)="editLog(log)" style="cursor: pointer;"
+                 [style.border]="editingId === log.id ? '2px solid var(--ion-color-primary)' : ''">
+              <div class="log-info">
+                <span class="food-name">
+                  {{log.namaMakanan}}
+                  <span class="badge">{{log.waktuMakan}}</span>
+                </span>
+                <span class="food-detail">{{log.porsi}} • {{log.kategori}}</span>
+              </div>
+              <ion-icon name="create-outline" color="primary"></ion-icon>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tampilan Riwayat Keseluruhan (OLAHRAGA) -->
+      <div *ngIf="viewMode === 'history' && catatanType === 'olahraga'">
+        <div class="empty-meal" *ngIf="groupedExerciseHistory.length === 0" style="margin-top:20px;">
+          <p>Belum ada riwayat catatan olahraga.</p>
+        </div>
+
+        <div class="group-date meal-group" *ngFor="let group of groupedExerciseHistory">
+          <div class="meal-header">
+            <div class="meal-title" style="color: #ef4444;">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <span>{{group.date}}</span>
+            </div>
+            <span class="meal-count">{{group.logs.length}} item</span>
+          </div>
+
+          <div class="meal-logs">
+            <div class="glass-card log-item animate-fade-in" *ngFor="let log of group.logs" 
+                 (click)="editExerciseLog(log)" style="cursor: pointer;"
+                 [style.border]="editingExerciseId === log.id ? '2px solid #ef4444' : ''">
+              <div class="log-info">
+                <span class="food-name">
+                  {{log.namaOlahraga}}
+                </span>
+                <span class="food-detail">{{log.durasi}} menit • {{log.kalori}} kcal terbakar</span>
+              </div>
+              <ion-icon name="create-outline" color="danger"></ion-icon>
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+  </div>
+</ion-content>
